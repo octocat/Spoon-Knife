@@ -10,3 +10,6 @@ For some more information on how to fork a repository, [check out our guide, "Fo
 
 - Nader Boufrou was here (graduation internship, Dec 2026)
 
+
+- Nader Boufrou was here (graduation internship, Dec 2026)
+

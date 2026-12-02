@@ -13,3 +13,6 @@ For some more information on how to fork a repository, [check out our guide, "Fo
 If you find a bug, please report it
 
 by creating an issue on GitHub.
+
+Please include steps to reproduce the bug.
+

@@ -1,0 +1,21 @@
+
+name: My First GitHub Action
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say Hello
+        run: echo "Hello Anjar! GitHub Actions is working."
+
+      - name: Check Repository
+        run: echo "This workflow runs automatically after push."

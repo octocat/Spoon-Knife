@@ -1,17 +1,61 @@
+
 * {
-  margin:0px;
-  padding:0px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#octocat {
-  display: block;
-  width:384px;
-  margin: 50px auto;
+body {
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.8;
 }
 
-p {
-  display: block;
-  width: 400px;
-  margin: 50px auto;
-  font: 30px Monaco,"Courier New","DejaVu Sans Mono","Bitstream Vera Sans Mono",monospace;
+.container {
+    width: 600px;
+    max-width: 90%;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
 }

@@ -1,0 +1,1 @@
+This repository provides a space to practice GitHub collaboration workflows.

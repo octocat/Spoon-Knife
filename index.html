@@ -1,20 +1,54 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>Spoon-Knife</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Dot</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; background: #101827; color: white; font: 20px Arial, sans-serif; }
+    #hud { position: fixed; top: 12px; left: 12px; z-index: 2; }
+    #target { position: absolute; width: 55px; height: 55px; border: 0; border-radius: 50%; background: #55e6a5; cursor: pointer; box-shadow: 0 0 18px #55e6a5; }
+  </style>
 </head>
-
 <body>
+  <div id="hud">Score: <span id="score">0</span> | Time: <span id="time">20</span></div>
+  <button id="target" aria-label="Catch me"></button>
 
-<img src="forkit.gif" id="octocat" alt="" />
+  <script>
+    const target = document.querySelector('#target');
+    const scoreText = document.querySelector('#score');
+    const timeText = document.querySelector('#time');
+    let score = 0;
+    let time = 20;
 
-<!-- Feel free to change this text here -->
-<p>
-  Fork me? Fork you, @octocat!
-</p>
+    function move() {
+      const x = Math.random() * (innerWidth - 55);
+      const y = Math.random() * (innerHeight - 55);
+      target.style.left = x + 'px';
+      target.style.top = y + 'px';
+    }
 
+    target.onclick = () => {
+      if (time <= 0) return;
+      score++;
+      scoreText.textContent = score;
+      move();
+    };
+
+    move();
+    const timer = setInterval(() => {
+      time--;
+      timeText.textContent = time;
+      if (time <= 0) {
+        clearInterval(timer);
+        target.disabled = true;
+        target.textContent = '';
+        target.style.background = '#ef476f';
+        target.style.boxShadow = 'none';
+        document.querySelector('#hud').textContent = `Game over! Score: ${score}`;
+      }
+    }, 1000);
+  </script>
 </body>
 </html>

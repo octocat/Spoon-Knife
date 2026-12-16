@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #fff;
+  color: #1f4e66;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.text-wrap {
+  position: absolute;
+  top: 88px;
+  left: 37%;
+}
+
+.text-wrap p {
+  margin: 0 0 4px;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}

@@ -1,20 +1,37 @@
-<!DOCTYPE html>
-
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>Spoon-Knife-LEVEL 2</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
-</head>
-
-<body>
-
-<img src="forkit.gif" id="octocat" alt="" />
-
-<!-- Feel free to change this text here -->
-<p>
-  Fork me? Fork you, @octocat! xoxO
-</p>
-
-</body>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tap the Target</title>
+<style>
+body{margin:0;background:#172033;color:#fff;font:18px system-ui;text-align:center}
+main{max-width:500px;margin:12vh auto;padding:24px}
+h1{color:#7ee787}button{font:inherit;cursor:pointer}
+#start{padding:10px 24px;border:0;border-radius:8px;background:#7ee787;color:#172033}
+#target{position:fixed;display:none;width:64px;height:64px;border:0;border-radius:50%;background:#ff6b6b;font-size:30px}
+</style>
+<main>
+  <h1>Tap the Target</h1>
+  <p>Click the target as many times as you can in 15 seconds.</p>
+  <p>Score: <b id="score">0</b> · Time: <b id="time">15</b></p>
+  <button id="start">Start game</button>
+</main>
+<button id="target" aria-label="Tap target">🎯</button>
+<script>
+const start=document.querySelector("#start"), target=document.querySelector("#target");
+let score=0, time=15, timer;
+start.onclick=()=>{
+  score=0; time=15; document.querySelector("#score").textContent=score;
+  document.querySelector("#time").textContent=time; start.disabled=true; target.style.display="block";
+  timer=setInterval(()=>{
+    document.querySelector("#time").textContent=--time;
+    if(!time){clearInterval(timer);target.style.display="none";start.disabled=false}
+  },1000);
+};
+target.onclick=()=>{
+  document.querySelector("#score").textContent=++score;
+  target.style.left=Math.random()*(innerWidth-64)+"px";
+  target.style.top=Math.random()*(innerHeight-64)+"px";
+};
+</script>
 </html>

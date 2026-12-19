@@ -1,20 +1,136 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>Spoon-Knife</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px;
+      font-family: system-ui, sans-serif;
+      background: #1e1e2e;
+      color: #eee;
+    }
+    #status { font-size: 1.4rem; min-height: 1.8rem; }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: min(90vw, 320px);
+    }
+    .cell {
+      aspect-ratio: 1;
+      font-size: 3.5rem;
+      font-weight: bold;
+      border: 0;
+      border-radius: 8px;
+      background: #313244;
+      color: #89b4fa;
+      cursor: pointer;
+    }
+    .cell.o { color: #f38ba8; }
+    .cell.win { background: #585b70; }
+    .cell:disabled { cursor: default; }
+    select, #reset { font: inherit; padding: 6px 14px; border-radius: 6px; border: 0; cursor: pointer; }
+  </style>
 </head>
-
 <body>
+  <h1>Tic-Tac-Toe</h1>
+  <select id="mode" aria-label="Game mode">
+    <option value="2p">Two players</option>
+    <option value="cpu">Play against computer</option>
+  </select>
+  <p id="status" aria-live="polite"></p>
+  <div id="board"></div>
+  <button id="reset">New game</button>
 
-<img src="forkit.gif" id="octocat" alt="" />
+  <script>
+    const LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const modeEl = document.getElementById('mode');
 
-<!-- Feel free to change this text here -->
-<p>
-  Fork me? Fork you, @octocat!
-</p>
+    let board, player, over, timer;
 
+    const cells = Array.from({ length: 9 }, (_, i) => {
+      const cell = document.createElement('button');
+      cell.addEventListener('click', () => play(i));
+      boardEl.appendChild(cell);
+      return cell;
+    });
+
+    function winningLine(b) {
+      return LINES.find(([x, y, z]) => b[x] && b[x] === b[y] && b[x] === b[z]);
+    }
+
+    // The computer plays O. It wins if it can, blocks if it must,
+    // then prefers the center, a corner, and finally any open square.
+    function computerMove() {
+      const open = board.map((v, i) => v ? null : i).filter(i => i !== null);
+      const completes = mark => open.find(i => {
+        const copy = [...board];
+        copy[i] = mark;
+        return winningLine(copy);
+      });
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      const corners = open.filter(i => [0, 2, 6, 8].includes(i));
+      return completes('O')
+        ?? completes('X')
+        ?? (open.includes(4) ? 4 : pick(corners.length ? corners : open));
+    }
+
+    function isComputerTurn() {
+      return !over && modeEl.value === 'cpu' && player === 'O';
+    }
+
+    function play(i) {
+      if (over || board[i] || isComputerTurn()) return;
+      place(i);
+      if (isComputerTurn()) {
+        timer = setTimeout(() => place(computerMove()), 400);
+      }
+    }
+
+    function place(i) {
+      board[i] = player;
+      const line = winningLine(board);
+      over = Boolean(line) || board.every(Boolean);
+      if (!over) player = player === 'X' ? 'O' : 'X';
+      render(line);
+    }
+
+    function render(line) {
+      cells.forEach((cell, i) => {
+        cell.textContent = board[i];
+        cell.className = 'cell' + (board[i] === 'O' ? ' o' : '') + (line?.includes(i) ? ' win' : '');
+        cell.disabled = over || Boolean(board[i]);
+        cell.setAttribute('aria-label', `Square ${i + 1}: ${board[i] || 'empty'}`);
+      });
+      statusEl.textContent = line ? `${player} wins!` : over ? "It's a draw." : `${player}'s turn`;
+    }
+
+    function reset() {
+      clearTimeout(timer);
+      board = Array(9).fill('');
+      player = 'X';
+      over = false;
+      render();
+    }
+
+    document.getElementById('reset').addEventListener('click', reset);
+    modeEl.addEventListener('change', reset);
+    reset();
+  </script>
 </body>
 </html>

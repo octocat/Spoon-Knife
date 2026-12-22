@@ -6,4 +6,21 @@ Creating a *fork* is producing a personal copy of someone else's project. Forks 
 
 After forking this repository, you can make some changes to the project, and submit [a Pull Request](https://github.com/octocat/Spoon-Knife/pulls) as practice.
 
-For some more information on how to fork a repository, [check out our guide, "Forking Projects""](http://guides.github.com/overviews/forking/). Thanks! :sparkling_heart:
+For some more information on how to fork a repository, [check out our guide, "Forking Projects""](http://guides.github.com/overviews/forking/). Thanks! :sparkling\_heart:
+
+
+
+\#############################################
+
+1.Creating some changes to practice contribution
+
+2.This is a demo
+
+3.I am just making contribution request, no need to accept and change your original
+
+4.My Target is to successfully create a contribution that you can view without needing any permission.
+
+5.This is second chance
+
+
+

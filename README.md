@@ -8,11 +8,16 @@ After forking this repository, you can make some changes to the project, and sub
 
 For some more information on how to fork a repository, [check out our guide, "Forking Projects""](http://guides.github.com/overviews/forking/). Thanks! :sparkling\_heart:
 
-\#############################################################
+#############################################################
 
 1.Creating some changes to practice-contribution
 
 2.This is a demo
 
 3.I am just making request no need to accept and change your original
+
+4.My target is to successfully create a contribution that you can view without meeting any permission.
+
+
+
 

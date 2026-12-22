@@ -24,5 +24,15 @@ For some more information on how to fork a repository, [check out our guide, "Fo
 
 4.my target is successfully create a contribution that you can view without needing any permission
 
+\###########################################################
 
+\- Forked the repository.
+
+\- Cloned the project locally.
+
+\- Made changes and improvements.
+
+\- Committed and pushed updates to GitHub.
+
+\- Updated the README documentation.
 

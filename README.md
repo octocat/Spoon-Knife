@@ -38,5 +38,19 @@ Contribution Workflow
 
 7\. Create a pull request.
 
+\########################
+
+Learning Outcomes
+
+
+
+\- Understanding Git branches.
+
+\- Learning how to manage remote repositories.
+
+\- Practicing commits and pushes.
+
+\- Understanding pull requests.
+
 
 

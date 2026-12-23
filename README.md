@@ -7,3 +7,24 @@ Creating a *fork* is producing a personal copy of someone else's project. Forks 
 After forking this repository, you can make some changes to the project, and submit [a Pull Request](https://github.com/octocat/Spoon-Knife/pulls) as practice.
 
 For some more information on how to fork a repository, [check out our guide, "Forking Projects""](http://guides.github.com/overviews/forking/). Thanks! :sparkling_heart:
+
+## Contributing
+
+Contributions are welcome!
+
+If you would like to improve this project:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit and push your changes.
+5. Submit a Pull Request.
+
+## Reporting Bugs
+
+If you find a bug:
+
+1. Open a new GitHub Issue.
+2. Describe the problem clearly.
+3. Provide steps to reproduce the bug.
+4. Include screenshots if helpful.

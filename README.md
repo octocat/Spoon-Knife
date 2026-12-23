@@ -19,3 +19,12 @@ If you would like to improve this project:
 3. Make your changes.
 4. Commit and push your changes.
 5. Submit a Pull Request.
+
+## Reporting Bugs
+
+If you find a bug:
+
+1. Open a new GitHub Issue.
+2. Describe the problem clearly.
+3. Provide steps to reproduce the bug.
+4. Include screenshots if helpful.

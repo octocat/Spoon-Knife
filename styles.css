@@ -1,17 +1,39 @@
-* {
-  margin:0px;
-  padding:0px;
+:root
+{
+    
+    color-scheme: light dark
+
 }
 
-#octocat {
-  display: block;
-  width:384px;
-  margin: 50px auto;
+*
+{
+
+    margin: 0;
+    padding: 0;
+
 }
 
-p {
-  display: block;
-  width: 400px;
-  margin: 50px auto;
-  font: 30px Monaco,"Courier New","DejaVu Sans Mono","Bitstream Vera Sans Mono",monospace;
+#octocat
+{
+
+    width: 64px;
+    border-radius: 100%;
+
+}
+
+body
+{
+
+    /* Instead of margin-top 50px and margin-left & right auto */
+    padding-top: 35vh;
+    text-align: center;
+
+}
+
+p
+{
+
+    padding-top: 1em;
+    font: 2.2em monospace;
+
 }

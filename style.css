@@ -1,0 +1,29 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.red-text-background {
+  background-color: red;
+  height: auto;
+}
+.internal-red-text {
+  color: white;
+  font-size: 32px;
+  text-align: center;
+  font-weight: bold;
+}
+.green-text-background {
+  background-color: green;
+  height: auto;
+}
+.internal-green-text {
+  color: white;
+  font-size: 18px;
+}
+.background-button-color {
+  background-color: orange;
+  font-size: 18px;
+}

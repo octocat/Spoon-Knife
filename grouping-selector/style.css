@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.click-me-text-button {
+  background-color: black;
+  color: white;
+}
+.no-click-me-text-button {
+  background-color: yellow;
+}
+.click-me-text-button,
+.no-click-me-text-button {
+  font-size: 28px;
+  font-family: Helvetica, "TImes New Roman", sans-serif;
+  padding: 10px;
+}

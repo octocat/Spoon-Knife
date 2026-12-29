@@ -11,3 +11,6 @@ For some more information on how to fork a repository, [check out our guide, "Fo
 
 I created my first GitHub Fork!
 I am learning how open-source contributions work.
+## My Contribution
+
+This is my first practice contribution to an open-source project!

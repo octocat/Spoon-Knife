@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.odd-number {
+  background-color: lightpink;
+}
+#even-number-4 {
+  background-color: lightgreen;
+}
+#even-number-2 p {
+  color: blue;
+  font-size: 36px;
+}
+#even-number-4 p {
+  font-weight: bold;
+  font-size: 24px;
+}
+.odd-number-p {
+  font-family: verdana, "Dejavu Sans", sans-serif;
+}
+#bigger-font {
+  font-size: 24px;
+}

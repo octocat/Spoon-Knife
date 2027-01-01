@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spoon-Knife</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <script src="script.js"></script>
+  <link href="styles.css" rel="stylesheet">
 </head>
-
 <body>
-
-<img src="forkit.gif" id="octocat" alt="" />
-
-<!-- Feel free to change this text here -->
-<p>
-  Fork me? Fork you, @octocat!
-</p>
-
+  <header>
+    <strong>Spoon-Knife</strong>
+    <button type="button" id="theme-toggle" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+      </svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+    <div class="hero">
+      <img src="forkit.gif" id="octocat" alt="" hidden>
+      <svg class="fork" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="12" cy="9" r="5"/>
+        <circle cx="36" cy="9" r="5"/>
+        <circle cx="24" cy="39" r="5"/>
+        <path d="M12 14v3q0 7 7 7h10q7 0 7-7v-3M24 24v10"/>
+      </svg>
+      <!-- Feel free to change this text here -->
+      <h1>Fork me? Fork you, <span>@octocat!</span></h1>
+    </div>
+  </main>
 </body>
 </html>
